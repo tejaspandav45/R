@@ -1,0 +1,159 @@
+:root {
+    --sunflower: #d4a017;
+    --rose: #e74c3c;
+    --ivory: #fffdfa;
+    --text: #1a1a1a;
+    --glass: rgba(255, 255, 255, 0.6);
+}
+
+* { 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+body, html { 
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--ivory); color: var(--text); 
+    font-family: 'Cormorant Garamond', serif; overflow: hidden;
+    touch-action: manipulation;
+}
+
+/* --- BACKGROUND ANIMATION --- */
+#sunset-aura {
+    position: fixed; inset: 0;
+    background: linear-gradient(180deg, #fff9f0 0%, #fffdfa 100%);
+    z-index: 1;
+}
+
+.pulse-glow {
+    position: absolute; border-radius: 50%;
+    background: rgba(212, 160, 23, 0.08);
+    filter: blur(60px); pointer-events: none;
+    animation: breathe 8s infinite ease-in-out;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* --- LAYOUT --- */
+.stage {
+    position: relative; z-index: 10;
+    width: 100%; height: 100dvh;
+    display: flex; justify-content: center; align-items: center;
+    padding: 20px;
+}
+
+.heart-card {
+    background: var(--glass);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(212, 160, 23, 0.1);
+    padding: clamp(30px, 8vw, 60px);
+    border-radius: 60px 10px 60px 10px;
+    max-width: 480px; width: 100%;
+    text-align: center;
+    box-shadow: 0 40px 100px rgba(212, 160, 23, 0.06);
+    opacity: 0; transform: translateY(40px) scale(0.95);
+    transition: all 2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-active { opacity: 1; transform: translateY(0) scale(1); }
+
+/* --- ELEMENTS --- */
+.archive-tag {
+    font-size: 0.6rem; letter-spacing: 6px; opacity: 0.4;
+    display: block; margin-bottom: 10px;
+}
+
+.portrait-frame {
+    width: clamp(120px, 32vw, 170px);
+    height: clamp(120px, 32vw, 170px);
+    margin: 0 auto 30px;
+    position: relative; padding: 10px;
+    background: white; border-radius: 50%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.04);
+}
+
+.portrait-frame img {
+    width: 100%; height: 100%;
+    border-radius: 50%; object-fit: cover;
+    border: 1px solid rgba(212, 160, 23, 0.15);
+}
+
+.title-serif {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    font-style: italic; color: var(--text);
+    margin-top: 25px; margin-bottom: 25px;
+}
+
+.name-script { 
+    font-family: 'Dancing Script', cursive; 
+    font-size: clamp(2.8rem, 12vw, 4.2rem); 
+    color: var(--sunflower); 
+    margin: 15px 0;
+    text-shadow: 0 10px 20px rgba(212, 160, 23, 0.1);
+}
+
+.body-text {
+    font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+    line-height: 1.7; color: #333;
+    text-align: left; font-weight: 400;
+}
+
+.text-center { text-align: center; }
+
+/* --- BUTTONS --- */
+.btn-unlock {
+    background: var(--text); color: white;
+    border: none; padding: 18px 45px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 5px;
+    margin-top: 30px; transition: 0.6s ease;
+    border-radius: 0; width: 100%; max-width: 320px;
+}
+
+.btn-unlock:hover { background: var(--sunflower); letter-spacing: 7px; }
+
+#responses {
+    display: none; margin-top: 25px; gap: 12px; 
+    flex-direction: column; align-items: center;
+}
+
+.btn-confirm {
+    background: #27ae60; color: white; border: none;
+    padding: 15px 40px; border-radius: 5px; cursor: pointer;
+    width: 100%; max-width: 320px; font-family: inherit;
+}
+
+.btn-decline {
+    background: transparent; color: #888; border: 1px solid #ddd;
+    padding: 10px 30px; border-radius: 5px; cursor: pointer;
+    width: 100%; max-width: 320px; font-size: 0.7rem; font-family: inherit;
+}
+
+/* --- OVERLAYS --- */
+.invitation-silk {
+    background: rgba(255, 252, 240, 0.8);
+    border: 1px dashed var(--sunflower);
+    padding: 30px; margin-top: 35px; border-radius: 15px;
+    opacity: 0; transform: translateY(20px);
+}
+
+.invite-quote {
+    margin: 0; font-family: 'Cormorant Garamond', serif; 
+    font-size: 1.4rem; font-style: italic; line-height: 1.6;
+}
+
+#bloom-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    pointer-events: none; display: none;
+}
+
+.petal { 
+    position: absolute; font-size: 45px; 
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.05)); 
+}

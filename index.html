@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Vaishnavi | A Heartfelt Reveal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cormorant+Garamond:italic,wght@400;500;600&family=Playfair+Display:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sunset-aura"></div>
+    <div id="bloom-overlay"></div>
+
+    <div class="stage">
+        <div class="heart-card card-active" id="view1">
+            <span class="archive-tag">VAISHNAVI // PRIVATE ARCHIVE</span>
+            <h2 class="title-serif">Something I've been waiting to say.</h2>
+            <p class="body-text text-center">
+                We've shared so many digital miles together, Vaishnavi. But screens can only say so much.
+            </p>
+            <button class="btn-unlock" onclick="unlock()">Initiate Heart-Link</button>
+        </div>
+
+        <div class="heart-card" id="view2" style="display: none;">
+            <div class="portrait-frame">
+                <img src="one.jpeg" alt="Vaishnavi" onerror="this.src='https://via.placeholder.com/150?text=V'">
+            </div>
+            
+            <div class="name-script">Vaishnavi</div>
+            
+            <p class="body-text">
+                Today, while the world surrounds itself with roses, I choose a <b>Sunflower</b> for you. 
+                <br><br>
+                Roses are standard—they are expected. But you are rare. You carry a light that reminds me of our bond, and I'll always choose that light.
+            </p>
+
+            <div id="invite" class="invitation-silk">
+                <p class="invite-quote">
+                    "We've chatted across distances long enough... would you finally go out for lunch with me someday?"
+                </p>
+            </div>
+
+            <button class="btn-unlock" id="bloom-btn" onclick="triggerBloom()">Accept My Sunflower 🌻</button>
+            
+            <div id="responses">
+                <button class="btn-confirm" onclick="confirmResponse('Accepted')">I'd Love That ❤️</button>
+                <button class="btn-decline" onclick="confirmResponse('Later')">Maybe Another Time</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
